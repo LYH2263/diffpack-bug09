@@ -23,7 +23,7 @@ func (p *Packer) MarkVerified(jobID string) error {
 		return ErrJobVerified
 	}
 	rec.Job.Verified = true
-	rec.Job.Status = jobstore.StatusBuilt
+	rec.Job.Status = jobstore.StatusVerified
 	return p.store.Put(jobID, rec.Job, rec.Bundle)
 }
 
